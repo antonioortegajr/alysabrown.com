@@ -8,7 +8,7 @@ alysabrown.com is a portfolio site for Alysa Brown, a fine artist in Oregon.
 
 - Plain static HTML. No build step, no package manager, no framework. Inline `<script type="application/ld+json">` blocks for structured data are allowed.
 - JavaScript is limited to small, dependency-free web components in `components/`, used for markup shared across pages (so it lives in one place instead of drifting between copies). Load each with `<script type="module" src="components/name.js"></script>` in `<head>` (modules are deferred, so they don't block rendering). Keep page content in the HTML: a component should only hold shared chrome like navigation, and the page must still be usable if the script fails.
-- Markup and CSS live in `index.html` and `commissions.html` (each with one inline `<style>` block in `<head>`), except for shared components, which carry their own styles in a Shadow DOM.
+- Markup and CSS live in each page's HTML file (`index.html`, `commissions.html`, `pet-portraits.html`), each with one inline `<style>` block in `<head>`, except for shared components, which carry their own styles in a Shadow DOM.
 - External resources: Google Fonts only (Cormorant Garamond, Jost). Icons are inline SVGs (social links in the header; the `hr.icon` heart is an SVG data URI in CSS). Don't add icon fonts or other render-blocking stylesheets.
 - Hosted on GitHub Pages, deployed from the root of `main`; `CNAME` holds the domain. GitHub Pages ignores `.htaccess` and sets its own headers (e.g. a fixed `cache-control: max-age=600`), so cache/header changes can't be made from the repo.
 
@@ -17,6 +17,7 @@ alysabrown.com is a portfolio site for Alysa Brown, a fine artist in Oregon.
 ```
 index.html        # home page
 commissions.html  # commissions page
+pet-portraits.html  # pet portraits page
 README.md         # one-line project description
 AGENTS.md         # this file
 .htaccess         # Apache headers config; unused on GitHub Pages
@@ -49,6 +50,10 @@ Where images appear in `index.html`:
 Where images appear in `commissions.html`:
 
 - `.gallery`: the commissions examples grid (3 columns on desktop, 2 at ≤768px, 1 at ≤600px).
+
+Where images appear in `pet-portraits.html`:
+
+- `.gallery`: the pet portrait gallery (1 image, the dog portrait).
 
 Shared components:
 
