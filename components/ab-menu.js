@@ -3,9 +3,9 @@
 // Colors come from the --ab-* custom properties set on .ab-header, which inherit into the shadow root.
 
 const PAGES = [
-    { href: "index.html", label: "Home" },
-    { href: "commissions.html", label: "Commissions" },
-    { href: "pet-portraits.html", label: "Pet Portraits" },
+    { href: "/", label: "Home" },
+    { href: "/commissions/", label: "Commissions" },
+    { href: "/pet-portraits/", label: "Pet Portraits" },
 ];
 
 const STYLES = `
@@ -64,10 +64,16 @@ const STYLES = `
     }
 `;
 
-// "/", "/index.html", "/commissions", and "/commissions.html" all compare equal to their page.
+// "/", "/index.html", "/commissions/", and "/commissions/index.html" all compare equal to their page.
 function pageKey(pathname) {
-    const file = pathname.split("/").pop().replace(/\.html$/, "");
-    return file === "" ? "index" : file;
+    const segments = pathname.split(/[?#]/)[0].split("/").filter(Boolean);
+    if (segments.length === 0) return "index";
+    let file = segments[segments.length - 1];
+    if (file.endsWith(".html")) file = file.slice(0, -5);
+    if (file === "index") {
+        file = segments.length > 1 ? segments[segments.length - 2] : "index";
+    }
+    return file;
 }
 
 class AbMenu extends HTMLElement {

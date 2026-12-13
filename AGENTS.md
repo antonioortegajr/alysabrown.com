@@ -8,7 +8,7 @@ alysabrown.com is a portfolio site for Alysa Brown, a fine artist in Oregon.
 
 - Plain static HTML. No build step, no package manager, no framework. Inline `<script type="application/ld+json">` blocks for structured data are allowed.
 - JavaScript is limited to small, dependency-free web components in `components/`, used for markup shared across pages (so it lives in one place instead of drifting between copies). Load each with `<script type="module" src="components/name.js"></script>` in `<head>` (modules are deferred, so they don't block rendering). Keep page content in the HTML: a component should only hold shared chrome like navigation, and the page must still be usable if the script fails.
-- Markup and CSS live in each page's HTML file (`index.html`, `commissions.html`, `pet-portraits.html`), each with one inline `<style>` block in `<head>`, except for shared components, which carry their own styles in a Shadow DOM.
+- Markup and CSS live in each page's HTML file (`index.html`, `commissions/index.html`, `pet-portraits/index.html`), each with one inline `<style>` block in `<head>`, except for shared components, which carry their own styles in a Shadow DOM.
 - External resources: Google Fonts only (Cormorant Garamond, Jost). Icons are inline SVGs (social links in the header; the `hr.icon` heart is an SVG data URI in CSS). Don't add icon fonts or other render-blocking stylesheets.
 - Hosted on GitHub Pages, deployed from the root of `main`; `CNAME` holds the domain. GitHub Pages ignores `.htaccess` and sets its own headers (e.g. a fixed `cache-control: max-age=600`), so cache/header changes can't be made from the repo.
 
@@ -16,8 +16,8 @@ alysabrown.com is a portfolio site for Alysa Brown, a fine artist in Oregon.
 
 ```
 index.html        # home page
-commissions.html  # commissions page
-pet-portraits.html  # pet portraits page
+commissions/     # commissions page (index.html inside)
+pet-portraits/  # pet portraits page (index.html inside)
 README.md         # one-line project description
 AGENTS.md         # this file
 .htaccess         # Apache headers config; unused on GitHub Pages
@@ -38,7 +38,7 @@ assets/
   large/          # descriptive-name_large.jpg,  ~900px tall  + webp/descriptive-name_large.webp
 ```
 
-Portrait images are 300/600/900px tall (about 225/450/675px wide). `mid/` exists so phones (Lighthouse emulates 1.75x DPR) get a file just over what they need: 510px wide for gallery, hero, and featured images (290px slot × 1.75 ≈ 508), and 300px wide for the 150px profile photo. Keep `mid` files at least that wide, or the browser skips them for the next size up. Exceptions: `fox-and-roses-diptych` is landscape (400/800/1200px wide), and `woman-in-profile-eyes-closed`'s original is only 435×580, so its medium and large files are both that size.
+Portrait images are 300/600/900px tall (about 225/450/675px wide). `mid/` exists so phones (Lighthouse emulates 1.75x DPR) get a file just over what they need: 510px wide for gallery, hero, and featured images (290px slot × 1.75 ≈ 508), and 300px wide for the 150px profile photo. Keep `mid` files at least that wide, or the browser skips them for the next size up. Exceptions: `fox-and-roses-diptych` is landscape (400/800/1200px wide), and `woman-in-profile-eyes-closed`'s original is only 435×580, so its medium and large files are both that size. `black-dog-portrait`'s original is only 580×902 and narrower than most portraits, so its files are 193/386/578px wide (mid is 510px).
 
 Where images appear in `index.html`:
 
@@ -47,11 +47,11 @@ Where images appear in `index.html`:
 - `.centered-image`: one featured landscape piece (`fox-and-roses-diptych`) below the gallery.
 - `.about`: the round artist profile photo (`alysa-brown-painting-in-studio`).
 
-Where images appear in `commissions.html`:
+Where images appear in `commissions/index.html`:
 
 - `.gallery`: the commissions examples grid (3 columns on desktop, 2 at ≤768px, 1 at ≤600px).
 
-Where images appear in `pet-portraits.html`:
+Where images appear in `pet-portraits/index.html`:
 
 - `.gallery`: the pet portrait gallery, larger than the other pages' because it has few images: 2 columns of uncropped images (about 370px wide on desktop), 1 at ≤600px. Its `sizes` use `370px` for desktop.
 
@@ -59,7 +59,7 @@ Shared components:
 
 - `<ab-menu>` (`components/ab-menu.js`): the hamburger menu to the right of the social icons in `.ab-utility__end`. Its links come from the `PAGES` list at the top of the file, and it marks the current page with `aria-current="page"`. Its styles live in the component and use the `--ab-*` custom properties from `.ab-header`. Each page has one `ab-menu { display: block; min-width: 25px; min-height: 18px; }` rule that reserves its space before the script runs, so the header doesn't shift.
 
-When you add a new page, add its URL to `sitemap.xml`, add it to `PAGES` in `components/ab-menu.js`, and include `<ab-menu></ab-menu>` and the component's `<script>` tag in its header.
+When you add a new page, create it in its own folder as `<name>/index.html` (URLs are `/<name>/`, e.g. `/commissions/`, `/pet-portraits/`). Add its URL to `sitemap.xml`, add it to `PAGES` in `components/ab-menu.js` using root-relative hrefs (`/`, `/commissions/`, `/pet-portraits/`), and include `<ab-menu></ab-menu>` and the component's `<script>` tag in its header. Prefix relative paths in a folder page with `../` (images in `assets/`, `components/ab-menu.js`, the home page). If a page moves away from a live `.html` URL, leave a redirect stub at the old path.
 
 ## Running locally
 
