@@ -38,7 +38,7 @@ assets/
   large/          # descriptive-name_large.jpg,  ~900px tall  + webp/descriptive-name_large.webp
 ```
 
-Portrait images are 300/600/900px tall (about 225/450/675px wide). `mid/` exists so phones (Lighthouse emulates 1.75x DPR) get a file just over what they need: 510px wide for gallery, hero, and featured images (290px slot × 1.75 ≈ 508), and 300px wide for the 150px profile photo. Keep `mid` files at least that wide, or the browser skips them for the next size up. Exceptions: `fox-and-roses-diptych` is landscape (400/800/1200px wide), and `woman-in-profile-eyes-closed`'s original is only 435×580, so its medium and large files are both that size.
+Portrait images are 300/600/900px tall (about 225/450/675px wide). `mid/` exists so phones (Lighthouse emulates 1.75x DPR) get a file just over what they need: 510px wide for gallery, hero, and featured images (290px slot × 1.75 ≈ 508), and 300px wide for the 150px profile photo. Keep `mid` files at least that wide, or the browser skips them for the next size up. Exceptions: `fox-and-roses-diptych` is landscape (400/800/1200px wide), and `woman-in-profile-eyes-closed`'s original is only 435×580, so its medium and large files are both that size. `black-dog-portrait`'s original is only 580×902 and narrower than most portraits, so its files are 193/386/578px wide (mid is 510px).
 
 Where images appear in `index.html`:
 
