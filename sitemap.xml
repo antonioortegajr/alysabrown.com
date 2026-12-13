@@ -66,4 +66,20 @@
             <image:loc>https://alysabrown.com/assets/guitar-player-portrait.jpg</image:loc>
         </image:image>
     </url>
+    <url>
+        <loc>https://alysabrown.com/pet-portraits.html</loc>
+        <lastmod>2026-12-13</lastmod>
+        <image:image>
+            <image:loc>https://alysabrown.com/assets/dog-portrait.jpg</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://alysabrown.com/assets/blue-merle-dog-portrait.jpg</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://alysabrown.com/assets/man-with-dog-licking-his-face.jpg</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://alysabrown.com/assets/dog-in-grass-with-ball.jpg</image:loc>
+        </image:image>
+    </url>
 </urlset>

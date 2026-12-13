@@ -5,6 +5,7 @@
 const PAGES = [
     { href: "index.html", label: "Home" },
     { href: "commissions.html", label: "Commissions" },
+    { href: "pet-portraits.html", label: "Pet Portraits" },
 ];
 
 const STYLES = `
