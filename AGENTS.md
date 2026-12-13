@@ -53,7 +53,7 @@ Where images appear in `commissions.html`:
 
 Where images appear in `pet-portraits.html`:
 
-- `.gallery`: the pet portrait gallery (1 image, the dog portrait).
+- `.gallery`: the pet portrait gallery (3 columns on desktop, 2 at ≤768px, 1 at ≤600px).
 
 Shared components:
 
